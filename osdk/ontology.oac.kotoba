@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6622
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.insuranceintermediationisic6622.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6622")
+  (:iri-base "https://itonami.cloud/ns/insurance-intermediation-isic-6622#")
+
+  (class :insurance-intermediation-isic-6622/PlacementIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:insurance-intermediation-isic-6622/DomainGovernedArtifact])
+    (:primary-key :insurance-intermediation-isic-6622/entityId)
+    (:required [:insurance-intermediation-isic-6622/entityId :insurance-intermediation-isic-6622/coverageType :insurance-intermediation-isic-6622/riskProfile :insurance-intermediation-isic-6622/jurisdictionCode :insurance-intermediation-isic-6622/intakeTimestamp :insurance-intermediation-isic-6622/isComplete])
+    (:invariant "A PlacementIntake must have a non-empty jurisdictionCode and coverageType before it can be evaluated by the Governor.")
+    (:meaning "S-form specification for the PlacementIntake object type, defining the structured form schema and validation rules for insurance needs captu"))
+
+  (class :insurance-intermediation-isic-6622/QuoteComparison
+    (:extends [:kotoba/Resource])
+    (:implements [:insurance-intermediation-isic-6622/DomainGovernedArtifact])
+    (:primary-key :insurance-intermediation-isic-6622/entityId)
+    (:required [:insurance-intermediation-isic-6622/entityId :insurance-intermediation-isic-6622/insurerName :insurance-intermediation-isic-6622/premiumAmount :insurance-intermediation-isic-6622/coverageLimit :insurance-intermediation-isic-6622/exclusionSummary :insurance-intermediation-isic-6622/quoteTimestamp])
+    (:invariant "A GovernorDecision with complianceScore below 0.7 must have isEscalated set to true.")
+    (:meaning "S-form specification for the GovernorDecision object type, encoding the decision schema, compliance scoring rubric, and escalation criteria."))
+
+  (class :insurance-intermediation-isic-6622/CommissionDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:insurance-intermediation-isic-6622/DomainGovernedArtifact])
+    (:primary-key :insurance-intermediation-isic-6622/entityId)
+    (:required [:insurance-intermediation-isic-6622/entityId :insurance-intermediation-isic-6622/commissionRate :insurance-intermediation-isic-6622/disclosureRequired :insurance-intermediation-isic-6622/disclosureTimestamp :insurance-intermediation-isic-6622/regulatoryBody])
+    (:invariant "If disclosureRequired is true, then disclosureTimestamp must be non-null.")
+    (:meaning "S-form specification for the CommissionDisclosure object type, defining disclosure obligation checks and regulatory body mapping."))
+
+  (class :insurance-intermediation-isic-6622/ProducerLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:insurance-intermediation-isic-6622/DomainGovernedArtifact])
+    (:primary-key :insurance-intermediation-isic-6622/entityId)
+    (:required [:insurance-intermediation-isic-6622/entityId :insurance-intermediation-isic-6622/licenseNumber :insurance-intermediation-isic-6622/licenseStatus :insurance-intermediation-isic-6622/issueDate :insurance-intermediation-isic-6622/expiryDate :insurance-intermediation-isic-6622/jurisdictionCode])
+    (:invariant "A ProducerLicense with licenseStatus of expired or revoked must not be linked to any active PlacementIntake.")
+    (:meaning "S-form specification for the ProducerLicense object type, encoding license status transitions and renewal eligibility rules."))
+
+  (class :insurance-intermediation-isic-6622/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:insurance-intermediation-isic-6622/DomainGovernedArtifact])
+    (:primary-key :insurance-intermediation-isic-6622/entityId)
+    (:required [:insurance-intermediation-isic-6622/entityId :insurance-intermediation-isic-6622/decisionOutcome :insurance-intermediation-isic-6622/rationale :insurance-intermediation-isic-6622/complianceScore :insurance-intermediation-isic-6622/decisionTimestamp :insurance-intermediation-isic-6622/isEscalated])
+    (:invariant "AuditLedgerEntry records are append-only; once created, no property may be modified.")
+    (:meaning "S-form specification for the AuditLedgerEntry object type, defining immutability constraints and payload hash verification."))
+
+  (class :insurance-intermediation-isic-6622/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:insurance-intermediation-isic-6622/DomainGovernedArtifact])
+    (:primary-key :insurance-intermediation-isic-6622/entityId)
+    (:required [:insurance-intermediation-isic-6622/entityId :insurance-intermediation-isic-6622/eventType :insurance-intermediation-isic-6622/payloadHash :insurance-intermediation-isic-6622/occurredAt :insurance-intermediation-isic-6622/actorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only entry in the audit ledger recording state transitions, governor decisions, and operator actions for full traceability."))
+
+  (relation :insurance-intermediation-isic-6622/placementIntakeHasQuoteComparison
+    (:from :insurance-intermediation-isic-6622/PlacementIntake)
+    (:to :insurance-intermediation-isic-6622/QuoteComparison)
+    (:foreign-key :insurance-intermediation-isic-6622/entityId))
+
+  (relation :insurance-intermediation-isic-6622/placementIntakeHasCommissionDisclosure
+    (:from :insurance-intermediation-isic-6622/PlacementIntake)
+    (:to :insurance-intermediation-isic-6622/CommissionDisclosure)
+    (:foreign-key :insurance-intermediation-isic-6622/entityId))
+
+  (relation :insurance-intermediation-isic-6622/producerLicenseGovernsPlacementIntake
+    (:from :insurance-intermediation-isic-6622/ProducerLicense)
+    (:to :insurance-intermediation-isic-6622/PlacementIntake)
+    (:foreign-key :insurance-intermediation-isic-6622/entityId))
+
+  (relation :insurance-intermediation-isic-6622/governorDecisionEvaluatesPlacementIntake
+    (:from :insurance-intermediation-isic-6622/GovernorDecision)
+    (:to :insurance-intermediation-isic-6622/PlacementIntake)
+    (:foreign-key :insurance-intermediation-isic-6622/entityId))
+
+  (relation :insurance-intermediation-isic-6622/auditLedgerEntryRecordsGovernorDecision
+    (:from :insurance-intermediation-isic-6622/AuditLedgerEntry)
+    (:to :insurance-intermediation-isic-6622/GovernorDecision)
+    (:foreign-key :insurance-intermediation-isic-6622/entityId))
+
+  (action :insurance-intermediation-isic-6622/capture-placement-intake
+    (:target :insurance-intermediation-isic-6622/PlacementIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new PlacementIntake record from normalized customer needs data, validating jurisdiction and coverage type against the ISIC 6622 taxonomy."))
+
+  (action :insurance-intermediation-isic-6622/render-governor-decision
+    (:target :insurance-intermediation-isic-6622/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the Insurance Intermediation Governor to evaluate a placement intake against licensing, commission disclosure, and jurisdictional rules, producing an approve/reject/escalat"))
+
+  (action :insurance-intermediation-isic-6622/file-commission-disclosure
+    (:target :insurance-intermediation-isic-6622/CommissionDisclosure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a commission disclosure event for a placement, enforcing jurisdictional disclosure requirements and timestamping the filing."))
+
+  (action :insurance-intermediation-isic-6622/renew-producer-license
+    (:target :insurance-intermediation-isic-6622/ProducerLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a license renewal workflow for a ProducerLicense, checking expiry date and updating license status accordingly."))
+
+  (action :insurance-intermediation-isic-6622/append-audit-ledger-entry
+    (:target :insurance-intermediation-isic-6622/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger, capturing state transitions, governor decisions, or operator actions with cryptographic payload hashing."))
+
+)
