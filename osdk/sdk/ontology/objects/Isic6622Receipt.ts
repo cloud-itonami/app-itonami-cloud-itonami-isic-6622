@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QuoteComparison } from './QuoteComparison.js';
-import type { CommissionDisclosure } from './CommissionDisclosure.js';
-import type { ProducerLicense } from './ProducerLicense.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isic6622SchemeEntry } from './Isic6622SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlacementIntake {
+export namespace Isic6622Receipt {
   export type PropertyKeys =
-    | 'coverageType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isComplete'
-    | 'jurisdictionCode'
-    | 'riskProfile'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly commissionDisclosures: CommissionDisclosure.ObjectSet;
-    readonly governorDecision: $SingleLinkAccessor<GovernorDecision>;
-    readonly producerLicense: $SingleLinkAccessor<ProducerLicense>;
-    readonly quoteComparisons: QuoteComparison.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6622SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace PlacementIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,27 +70,39 @@ export namespace PlacementIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'ReceiptId'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskProfile'
+     *   display name: 'RootCid'
      */
-    readonly riskProfile: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,38 +115,44 @@ export namespace PlacementIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlacementIntake, PlacementIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6622Receipt, Isic6622Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlacementIntake.Props = keyof PlacementIntake.Props,
-  > = $Osdk.Instance<PlacementIntake, OPTIONS, K>;
+    K extends keyof Isic6622Receipt.Props = keyof Isic6622Receipt.Props,
+  > = $Osdk.Instance<Isic6622Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlacementIntake.Props = keyof PlacementIntake.Props,
+    K extends keyof Isic6622Receipt.Props = keyof Isic6622Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlacementIntake extends $ObjectTypeDefinition {
+export interface Isic6622Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlacementIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6622Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlacementIntake.ObjectSet;
-    props: PlacementIntake.Props;
-    linksType: PlacementIntake.Links;
-    strictProps: PlacementIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PlacementIntake';
-    description: "A normalized record of a customer's insurance needs captured during the initial placement phase, including coverage type, risk profile, and jurisdiction.";
-    displayName: 'Placement Intake';
+    objectSet: Isic6622Receipt.ObjectSet;
+    props: Isic6622Receipt.Props;
+    linksType: Isic6622Receipt.Links;
+    strictProps: Isic6622Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6622Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6622.';
+    displayName: 'ISIC-6622 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,27 +160,24 @@ export interface PlacementIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commissionDisclosures: $ObjectMetadata.Link<CommissionDisclosure, true>;
-      governorDecision: $ObjectMetadata.Link<GovernorDecision, false>;
-      producerLicense: $ObjectMetadata.Link<ProducerLicense, false>;
-      quoteComparisons: $ObjectMetadata.Link<QuoteComparison, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6622SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageType'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface PlacementIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,27 +205,39 @@ export interface PlacementIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'ReceiptId'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskProfile'
+       *   display name: 'RootCid'
        */
-      riskProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,22 +250,28 @@ export interface PlacementIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PlacementIntake';
+    rid: 'ri.Isic6622Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PlacementIntake = {
+export const Isic6622Receipt = {
   type: 'object',
-  apiName: 'PlacementIntake',
+  apiName: 'Isic6622Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlacementIntake',
+    rid: 'ri.Isic6622Receipt',
   },
-} satisfies PlacementIntake & { internalDoNotUseMetadata: { rid: string } } as PlacementIntake;
+} satisfies Isic6622Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6622Receipt;
